@@ -81,15 +81,18 @@ other contexts that need raster assets. Color suffixes:
 
 ## Icons
 
-Built-in component icons are [Lucide](https://lucide.dev) (ISC), from
-`lucide-react`. Components import named icons from `src/lib/icons.ts` rather
-than from `lucide-react`, so every glyph shares one size (18px) and stroke
-(1.25), and the set can be swapped in one place. `IconProvider` remains the
-public override boundary for components that expose semantic icon slots.
+Built-in component icons are [Hugeicons](https://hugeicons.com)' free Stroke
+Rounded set (MIT), from `@hugeicons/core-free-icons` and `@hugeicons/react`.
+Components import named icons from `src/lib/icons.ts` rather than from an icon
+package, so every glyph shares one size (18px) and the `--icon-stroke` weight
+(1.15px), and the set can be swapped in one place. Only the free set is used:
+Hugeicons Pro is licensed per seat and can't be redistributed. `IconProvider`
+remains the public override boundary for components that expose semantic icon
+slots.
 
 Add an icon by exporting a new name from `src/lib/icons.ts`. Newly generated
 shadcn components must import through `#lib/icons`; `pnpm lint` fails on a
-direct `lucide-react` import anywhere else.
+direct `@hugeicons/*` or `lucide-react` import anywhere else.
 
 ## Fluid Functionalism
 

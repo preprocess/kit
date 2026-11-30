@@ -74,14 +74,14 @@
       "src/lib/utils.ts"
     ],
     "notInstalled": {
-      "icons-tabler": "Lucide is the icon set",
-      "icons-phosphor": "Lucide is the icon set",
-      "icons-hugeicons": "Lucide is the icon set",
-      "icons-untitledui": "Lucide is the icon set",
+      "icons-tabler": "Hugeicons is the icon set, through #lib/icons",
+      "icons-phosphor": "Hugeicons is the icon set, through #lib/icons",
+      "icons-hugeicons": "#lib/icons wraps Hugeicons for every export, so the slot map is not needed",
+      "icons-untitledui": "Hugeicons is the icon set, through #lib/icons",
       "blocks": "sidebar-app, dialog-sidebar, and queued-stack are composed in apps/app"
     },
     "localPatches": {
-      "src/lib/icon-context.tsx": "Default icon set imports #lib/icons (Lucide with shared size and stroke) instead of lucide-react directly; adds panel-left-collapsed and panel-right-collapsed slots (frame with an inset handle).",
+      "src/lib/icon-context.tsx": "Default icon set imports #lib/icons (Hugeicons Stroke Rounded with shared size and stroke) instead of lucide-react directly; adds panel-left-collapsed and panel-right-collapsed slots (frame with an inset handle).",
       "src/components/sidebar-core.tsx": "SidebarTrigger shows the panel icon while open and the collapsed (inset handle) icon while collapsed, instead of one icon in both states.",
       "src/components/card.tsx": "next/link replaced by a plain anchor so the package stays router-agnostic.",
       "src/components/file-thumbnail.tsx": "PDF.js worker is bundled through a Vite ?url import instead of loaded from jsDelivr at runtime.",
