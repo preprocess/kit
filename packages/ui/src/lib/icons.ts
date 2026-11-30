@@ -47,12 +47,14 @@ import HugeComputerIcon from "@hugeicons/core-free-icons/ComputerIcon";
 import HugeCopy01Icon from "@hugeicons/core-free-icons/Copy01Icon";
 import HugeCornerDownLeftIcon from "@hugeicons/core-free-icons/CornerDownLeftIcon";
 import HugeCornerDownRightIcon from "@hugeicons/core-free-icons/CornerDownRightIcon";
+import HugeCreditCardIcon from "@hugeicons/core-free-icons/CreditCardIcon";
 import HugeDashboardSpeed02Icon from "@hugeicons/core-free-icons/DashboardSpeed02Icon";
 import HugeDownload01Icon from "@hugeicons/core-free-icons/Download01Icon";
 import HugeFavouriteIcon from "@hugeicons/core-free-icons/FavouriteIcon";
 import HugeFileEmpty02Icon from "@hugeicons/core-free-icons/FileEmpty02Icon";
 import HugeFileTextIcon from "@hugeicons/core-free-icons/FileTextIcon";
 import HugeFilterIcon from "@hugeicons/core-free-icons/FilterIcon";
+import HugeFlaskConicalIcon from "@hugeicons/core-free-icons/FlaskConicalIcon";
 import HugeFolder01Icon from "@hugeicons/core-free-icons/Folder01Icon";
 import HugeGlobe02Icon from "@hugeicons/core-free-icons/Globe02Icon";
 import HugeHandshakeIcon from "@hugeicons/core-free-icons/HandshakeIcon";
@@ -60,11 +62,12 @@ import HugeHashtagIcon from "@hugeicons/core-free-icons/HashtagIcon";
 import HugeHeadsetIcon from "@hugeicons/core-free-icons/HeadsetIcon";
 import HugeHelpCircleIcon from "@hugeicons/core-free-icons/HelpCircleIcon";
 import HugeHistoryIcon from "@hugeicons/core-free-icons/HistoryIcon";
-import HugeHome01Icon from "@hugeicons/core-free-icons/Home01Icon";
+import HugeHome09Icon from "@hugeicons/core-free-icons/Home09Icon";
 import HugeImage01Icon from "@hugeicons/core-free-icons/Image01Icon";
 import HugeInboxIcon from "@hugeicons/core-free-icons/InboxIcon";
 import HugeInformationCircleIcon from "@hugeicons/core-free-icons/InformationCircleIcon";
 import HugeJusticeScale01Icon from "@hugeicons/core-free-icons/JusticeScale01Icon";
+import HugeKey01Icon from "@hugeicons/core-free-icons/Key01Icon";
 import HugeLayoutTwoColumnIcon from "@hugeicons/core-free-icons/LayoutTwoColumnIcon";
 import HugeLibraryIcon from "@hugeicons/core-free-icons/LibraryIcon";
 import HugeLink01Icon from "@hugeicons/core-free-icons/Link01Icon";
@@ -96,6 +99,7 @@ import HugePulse01Icon from "@hugeicons/core-free-icons/Pulse01Icon";
 import HugeRadar01Icon from "@hugeicons/core-free-icons/Radar01Icon";
 import HugeRectangularIcon from "@hugeicons/core-free-icons/RectangularIcon";
 import HugeRedo03Icon from "@hugeicons/core-free-icons/Redo03Icon";
+import HugeRefreshCwIcon from "@hugeicons/core-free-icons/RefreshCwIcon";
 import HugeRocket01Icon from "@hugeicons/core-free-icons/Rocket01Icon";
 import HugeScanTextIcon from "@hugeicons/core-free-icons/ScanTextIcon";
 import HugeSearch01Icon from "@hugeicons/core-free-icons/Search01Icon";
@@ -120,6 +124,7 @@ import HugeTick02Icon from "@hugeicons/core-free-icons/Tick02Icon";
 import HugeTrendingUpIcon from "@hugeicons/core-free-icons/TrendingUpIcon";
 import HugeUndo02Icon from "@hugeicons/core-free-icons/Undo02Icon";
 import HugeUnfoldMoreIcon from "@hugeicons/core-free-icons/UnfoldMoreIcon";
+import HugeUserAdd01Icon from "@hugeicons/core-free-icons/UserAdd01Icon";
 import HugeUserIcon from "@hugeicons/core-free-icons/UserIcon";
 import HugeUserMultipleIcon from "@hugeicons/core-free-icons/UserMultipleIcon";
 import HugeViewIcon from "@hugeicons/core-free-icons/ViewIcon";
@@ -275,6 +280,10 @@ export const CornerDownRight = /* @__PURE__ */ icon(
   "CornerDownRight",
 );
 export const Cpu = /* @__PURE__ */ icon(HugeChipIcon, "Cpu");
+export const CreditCard = /* @__PURE__ */ icon(
+  HugeCreditCardIcon,
+  "CreditCard",
+);
 export const Dot = /* @__PURE__ */ icon(HugeCircleIcon, "Dot");
 export const DownloadIcon = /* @__PURE__ */ icon(
   HugeDownload01Icon,
@@ -285,6 +294,10 @@ export const EyeSlash = /* @__PURE__ */ icon(HugeViewOffSlashIcon, "EyeSlash");
 export const FileIcon = /* @__PURE__ */ icon(HugeFileEmpty02Icon, "FileIcon");
 export const FileText = /* @__PURE__ */ icon(HugeFileTextIcon, "FileText");
 export const FilterIcon = /* @__PURE__ */ icon(HugeFilterIcon, "FilterIcon");
+export const FlaskConical = /* @__PURE__ */ icon(
+  HugeFlaskConicalIcon,
+  "FlaskConical",
+);
 export const Folder4 = /* @__PURE__ */ icon(HugeFolder01Icon, "Folder4");
 export const Gauge = /* @__PURE__ */ icon(HugeDashboardSpeed02Icon, "Gauge");
 export const Globe = /* @__PURE__ */ icon(HugeGlobe02Icon, "Globe");
@@ -293,13 +306,14 @@ export const Hash = /* @__PURE__ */ icon(HugeHashtagIcon, "Hash");
 export const Headset = /* @__PURE__ */ icon(HugeHeadsetIcon, "Headset");
 export const Heart = /* @__PURE__ */ icon(HugeFavouriteIcon, "Heart");
 export const History = /* @__PURE__ */ icon(HugeHistoryIcon, "History");
-export const Home = /* @__PURE__ */ icon(HugeHome01Icon, "Home");
+export const Home = /* @__PURE__ */ icon(HugeHome09Icon, "Home");
 export const ImageIcon = /* @__PURE__ */ icon(HugeImage01Icon, "ImageIcon");
 export const Inbox = /* @__PURE__ */ icon(HugeInboxIcon, "Inbox");
 export const InfoIcon = /* @__PURE__ */ icon(
   HugeInformationCircleIcon,
   "InfoIcon",
 );
+export const Key = /* @__PURE__ */ icon(HugeKey01Icon, "Key");
 export const LayoutLeftIcon = /* @__PURE__ */ icon(
   SidebarLeftInset,
   "LayoutLeftIcon",
@@ -370,6 +384,7 @@ export const RectangleHorizontal = /* @__PURE__ */ icon(
   "RectangleHorizontal",
 );
 export const Redo3 = /* @__PURE__ */ icon(HugeRedo03Icon, "Redo3");
+export const RefreshCw = /* @__PURE__ */ icon(HugeRefreshCwIcon, "RefreshCw");
 export const Rocket = /* @__PURE__ */ icon(HugeRocket01Icon, "Rocket");
 export const RotateCcw = /* @__PURE__ */ icon(HugeUndo02Icon, "RotateCcw");
 export const Scale = /* @__PURE__ */ icon(HugeJusticeScale01Icon, "Scale");
@@ -435,6 +450,7 @@ export const TriangleAlertIcon = /* @__PURE__ */ icon(
   "TriangleAlertIcon",
 );
 export const User = /* @__PURE__ */ icon(HugeUserIcon, "User");
+export const UserPlus = /* @__PURE__ */ icon(HugeUserAdd01Icon, "UserPlus");
 export const Users = /* @__PURE__ */ icon(HugeUserMultipleIcon, "Users");
 export const WrenchScrewdriver = /* @__PURE__ */ icon(
   HugeWrench01Icon,
