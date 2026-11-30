@@ -509,13 +509,13 @@ html, body {
 /* Local: "Skeleton loader and reveal" from transitions.dev (MIT). The
    skeleton and the content share one grid cell (upstream stacks them
    absolutely; a grid keeps the block's height, so nothing below jumps).
-   Skeleton bars pulse while loading; on reveal the layers cross-fade with a
-   matching cross-blur. */
+   Skeleton bars pulse while loading; on reveal the layers cross-fade by
+   opacity alone. The content starts its fade on the frame it mounts
+   (@starting-style), so nothing waits a frame for it. */
 :root {
   --pulse-dur: 1000ms;
   --pulse-min: 0.5;
-  --reveal-dur: 400ms;
-  --reveal-blur: 2px;
+  --reveal-dur: 150ms;
   --reveal-ease: ease-in-out;
 }
 .t-skel {
@@ -529,30 +529,25 @@ html, body {
 .t-skel-skeleton {
   z-index: 1;
   opacity: 1;
-  filter: blur(0);
-  transition:
-    opacity var(--reveal-dur) var(--reveal-ease),
-    filter var(--reveal-dur) var(--reveal-ease);
+  transition: opacity var(--reveal-dur) var(--reveal-ease);
 }
 .t-skel-content {
   z-index: 2;
   opacity: 0;
-  filter: blur(var(--reveal-blur));
-  transition:
-    opacity var(--reveal-dur) var(--reveal-ease),
-    filter var(--reveal-dur) var(--reveal-ease);
+  transition: opacity var(--reveal-dur) var(--reveal-ease);
 }
 .t-skel.is-revealed .t-skel-skeleton {
   opacity: 0;
-  filter: blur(var(--reveal-blur));
   pointer-events: none;
 }
 .t-skel.is-revealed .t-skel-content {
   opacity: 1;
-  filter: blur(0);
+  @starting-style {
+    opacity: 0;
+  }
 }
-/* Pulse the bars, not the layer, so the layer's opacity and filter stay
-   free for the cross-fade. Loading pulses until the data arrives. */
+/* Pulse the bars, not the layer, so the layer's opacity stays free for
+   the cross-fade. Loading pulses until the data arrives. */
 .t-skel-skeleton [data-slot="skeleton"] {
   animation: t-skel-pulse var(--pulse-dur) ease-in-out infinite;
 }
