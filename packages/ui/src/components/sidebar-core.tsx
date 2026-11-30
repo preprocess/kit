@@ -928,16 +928,17 @@ const SidebarTrigger = forwardRef<HTMLButtonElement, SidebarTriggerProps>(
     const icons = useIcons();
     const iconSize = useSizeVariant() === "compact" ? ("icon-compact" as const) : ("icon" as const);
     const collapsed = isMobile ? !openMobile : !open;
-    // Open shows the panel's full divider, collapsed its inset handle.
+    // The glyph shows the state a click switches to: open shows the inset
+    // handle, collapsed the panel's full divider.
     const TriggerIcon =
       icons[
         side === "right"
           ? collapsed
-            ? "panel-right-collapsed"
-            : "panel-right"
+            ? "panel-right"
+            : "panel-right-collapsed"
           : collapsed
-            ? "panel-left-collapsed"
-            : "panel-left"
+            ? "panel-left"
+            : "panel-left-collapsed"
       ];
 
     return (
