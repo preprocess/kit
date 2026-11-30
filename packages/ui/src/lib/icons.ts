@@ -50,6 +50,7 @@ import HugeCornerDownLeftIcon from "@hugeicons/core-free-icons/CornerDownLeftIco
 import HugeCornerDownRightIcon from "@hugeicons/core-free-icons/CornerDownRightIcon";
 import HugeCreditCardIcon from "@hugeicons/core-free-icons/CreditCardIcon";
 import HugeDashboardSpeed02Icon from "@hugeicons/core-free-icons/DashboardSpeed02Icon";
+import HugeDelete02Icon from "@hugeicons/core-free-icons/Delete02Icon";
 import HugeDownload01Icon from "@hugeicons/core-free-icons/Download01Icon";
 import HugeFavouriteIcon from "@hugeicons/core-free-icons/FavouriteIcon";
 import HugeFileEmpty02Icon from "@hugeicons/core-free-icons/FileEmpty02Icon";
@@ -129,6 +130,7 @@ import HugeTick02Icon from "@hugeicons/core-free-icons/Tick02Icon";
 import HugeTrendingUpIcon from "@hugeicons/core-free-icons/TrendingUpIcon";
 import HugeUndo02Icon from "@hugeicons/core-free-icons/Undo02Icon";
 import HugeUnfoldMoreIcon from "@hugeicons/core-free-icons/UnfoldMoreIcon";
+import HugeUpload01Icon from "@hugeicons/core-free-icons/Upload01Icon";
 import HugeUserAdd01Icon from "@hugeicons/core-free-icons/UserAdd01Icon";
 import HugeUserIcon from "@hugeicons/core-free-icons/UserIcon";
 import HugeUserMultipleIcon from "@hugeicons/core-free-icons/UserMultipleIcon";
@@ -455,6 +457,7 @@ export const ThumbsDown = /* @__PURE__ */ icon(
   "ThumbsDown",
 );
 export const ThumbsUp = /* @__PURE__ */ icon(HugeThumbsUpIcon, "ThumbsUp");
+export const Trash2 = /* @__PURE__ */ icon(HugeDelete02Icon, "Trash2");
 export const TrendingUp = /* @__PURE__ */ icon(
   HugeTrendingUpIcon,
   "TrendingUp",
@@ -463,6 +466,7 @@ export const TriangleAlertIcon = /* @__PURE__ */ icon(
   HugeAlert02Icon,
   "TriangleAlertIcon",
 );
+export const Upload = /* @__PURE__ */ icon(HugeUpload01Icon, "Upload");
 export const User = /* @__PURE__ */ icon(HugeUserIcon, "User");
 export const UserPlus = /* @__PURE__ */ icon(HugeUserAdd01Icon, "UserPlus");
 export const Users = /* @__PURE__ */ icon(HugeUserMultipleIcon, "Users");
