@@ -190,138 +190,255 @@ function icon(glyph: IconSvgElement, name: string) {
   return Icon;
 }
 
-export const Activity = icon(HugePulse01Icon, "Activity");
-export const AiDeveloper = icon(HugeBotIcon, "AiDeveloper");
-export const ArrowDownIcon = icon(HugeArrowDown02Icon, "ArrowDownIcon");
-export const ArrowLeft = icon(HugeArrowLeft02Icon, "ArrowLeft");
-export const ArrowRight = icon(HugeArrowRight02Icon, "ArrowRight");
-export const ArrowUp = icon(HugeArrowUp02Icon, "ArrowUp");
-export const ArrowUpRight = icon(HugeArrowUpRight01Icon, "ArrowUpRight");
-export const BadgeCheck = icon(HugeCheckmarkBadge01Icon, "BadgeCheck");
-export const Bell = icon(HugeNotification01Icon, "Bell");
-export const BookOpen = icon(HugeBookOpen01Icon, "BookOpen");
-export const Bookmark = icon(HugeBookmark01Icon, "Bookmark");
-export const Box = icon(HugePackageIcon, "Box");
-export const Braces = icon(HugeBracesIcon, "Braces");
-export const Brain = icon(HugeBrainIcon, "Brain");
-export const Calendar = icon(HugeCalendar03Icon, "Calendar");
-export const ChartLine = icon(HugeChartLineData01Icon, "ChartLine");
-export const Check = icon(HugeTick02Icon, "Check");
-export const CheckIcon = icon(HugeTick02Icon, "CheckIcon");
-export const ChevronDown = icon(HugeArrowDown01Icon, "ChevronDown");
-export const ChevronDownIcon = icon(HugeArrowDown01Icon, "ChevronDownIcon");
-export const ChevronLeftIcon = icon(HugeArrowLeft01Icon, "ChevronLeftIcon");
-export const ChevronRight = icon(HugeArrowRight01Icon, "ChevronRight");
-export const ChevronRightIcon = icon(HugeArrowRight01Icon, "ChevronRightIcon");
-export const ChevronsUpDown = icon(HugeUnfoldMoreIcon, "ChevronsUpDown");
-export const Circle = icon(HugeCircleIcon, "Circle");
-export const CircleAlert = icon(HugeAlertCircleIcon, "CircleAlert");
-export const CircleCheckIcon = icon(
+export const Activity = /* @__PURE__ */ icon(HugePulse01Icon, "Activity");
+export const AiDeveloper = /* @__PURE__ */ icon(HugeBotIcon, "AiDeveloper");
+export const ArrowDownIcon = /* @__PURE__ */ icon(
+  HugeArrowDown02Icon,
+  "ArrowDownIcon",
+);
+export const ArrowLeft = /* @__PURE__ */ icon(HugeArrowLeft02Icon, "ArrowLeft");
+export const ArrowRight = /* @__PURE__ */ icon(
+  HugeArrowRight02Icon,
+  "ArrowRight",
+);
+export const ArrowUp = /* @__PURE__ */ icon(HugeArrowUp02Icon, "ArrowUp");
+export const ArrowUpRight = /* @__PURE__ */ icon(
+  HugeArrowUpRight01Icon,
+  "ArrowUpRight",
+);
+export const BadgeCheck = /* @__PURE__ */ icon(
+  HugeCheckmarkBadge01Icon,
+  "BadgeCheck",
+);
+export const Bell = /* @__PURE__ */ icon(HugeNotification01Icon, "Bell");
+export const BookOpen = /* @__PURE__ */ icon(HugeBookOpen01Icon, "BookOpen");
+export const Bookmark = /* @__PURE__ */ icon(HugeBookmark01Icon, "Bookmark");
+export const Box = /* @__PURE__ */ icon(HugePackageIcon, "Box");
+export const Braces = /* @__PURE__ */ icon(HugeBracesIcon, "Braces");
+export const Brain = /* @__PURE__ */ icon(HugeBrainIcon, "Brain");
+export const Calendar = /* @__PURE__ */ icon(HugeCalendar03Icon, "Calendar");
+export const ChartLine = /* @__PURE__ */ icon(
+  HugeChartLineData01Icon,
+  "ChartLine",
+);
+export const Check = /* @__PURE__ */ icon(HugeTick02Icon, "Check");
+export const CheckIcon = /* @__PURE__ */ icon(HugeTick02Icon, "CheckIcon");
+export const ChevronDown = /* @__PURE__ */ icon(
+  HugeArrowDown01Icon,
+  "ChevronDown",
+);
+export const ChevronDownIcon = /* @__PURE__ */ icon(
+  HugeArrowDown01Icon,
+  "ChevronDownIcon",
+);
+export const ChevronLeftIcon = /* @__PURE__ */ icon(
+  HugeArrowLeft01Icon,
+  "ChevronLeftIcon",
+);
+export const ChevronRight = /* @__PURE__ */ icon(
+  HugeArrowRight01Icon,
+  "ChevronRight",
+);
+export const ChevronRightIcon = /* @__PURE__ */ icon(
+  HugeArrowRight01Icon,
+  "ChevronRightIcon",
+);
+export const ChevronsUpDown = /* @__PURE__ */ icon(
+  HugeUnfoldMoreIcon,
+  "ChevronsUpDown",
+);
+export const Circle = /* @__PURE__ */ icon(HugeCircleIcon, "Circle");
+export const CircleAlert = /* @__PURE__ */ icon(
+  HugeAlertCircleIcon,
+  "CircleAlert",
+);
+export const CircleCheckIcon = /* @__PURE__ */ icon(
   HugeCheckmarkCircle02Icon,
   "CircleCheckIcon",
 );
-export const CircleHelp = icon(HugeHelpCircleIcon, "CircleHelp");
-export const Clock = icon(HugeClock01Icon, "Clock");
-export const Code = icon(HugeCodeIcon, "Code");
-export const Cog = icon(HugeCogIcon, "Cog");
-export const Coins = icon(HugeCoins01Icon, "Coins");
-export const Compass = icon(HugeCompassIcon, "Compass");
-export const Copy = icon(HugeCopy01Icon, "Copy");
-export const CornerDownLeft = icon(HugeCornerDownLeftIcon, "CornerDownLeft");
-export const CornerDownRight = icon(HugeCornerDownRightIcon, "CornerDownRight");
-export const Cpu = icon(HugeChipIcon, "Cpu");
-export const Dot = icon(HugeCircleIcon, "Dot");
-export const DownloadIcon = icon(HugeDownload01Icon, "DownloadIcon");
-export const Eye = icon(HugeViewIcon, "Eye");
-export const EyeSlash = icon(HugeViewOffSlashIcon, "EyeSlash");
-export const FileIcon = icon(HugeFileEmpty02Icon, "FileIcon");
-export const FileText = icon(HugeFileTextIcon, "FileText");
-export const FilterIcon = icon(HugeFilterIcon, "FilterIcon");
-export const Folder4 = icon(HugeFolder01Icon, "Folder4");
-export const Gauge = icon(HugeDashboardSpeed02Icon, "Gauge");
-export const Globe = icon(HugeGlobe02Icon, "Globe");
-export const Handshake = icon(HugeHandshakeIcon, "Handshake");
-export const Hash = icon(HugeHashtagIcon, "Hash");
-export const Headset = icon(HugeHeadsetIcon, "Headset");
-export const Heart = icon(HugeFavouriteIcon, "Heart");
-export const History = icon(HugeHistoryIcon, "History");
-export const Home = icon(HugeHome01Icon, "Home");
-export const ImageIcon = icon(HugeImage01Icon, "ImageIcon");
-export const Inbox = icon(HugeInboxIcon, "Inbox");
-export const InfoIcon = icon(HugeInformationCircleIcon, "InfoIcon");
-export const LayoutLeftIcon = icon(SidebarLeftInset, "LayoutLeftIcon");
-export const LayoutRightIcon = icon(SidebarRightInset, "LayoutRightIcon");
-export const Lightbulb = icon(HugeBulbIcon, "Lightbulb");
-export const Link = icon(HugeLink01Icon, "Link");
-export const ListIcon = icon(HugeCheckListIcon, "ListIcon");
-export const Loader = icon(HugeLoading03Icon, "Loader");
-export const Loader2Icon = icon(HugeLoading03Icon, "Loader2Icon");
-export const Lock = icon(HugeSquareLock02Icon, "Lock");
-export const Mail = icon(HugeMail01Icon, "Mail");
-export const Megaphone = icon(HugeMegaphone02Icon, "Megaphone");
-export const Menu = icon(HugeMenu01Icon, "Menu");
-export const MessageCircle = icon(HugeMessage01Icon, "MessageCircle");
-export const MinusIcon = icon(HugeMinusSignIcon, "MinusIcon");
-export const Monitor = icon(HugeComputerIcon, "Monitor");
-export const Moon = icon(HugeMoon02Icon, "Moon");
-export const MoreHorizontalIcon = icon(
+export const CircleHelp = /* @__PURE__ */ icon(
+  HugeHelpCircleIcon,
+  "CircleHelp",
+);
+export const Clock = /* @__PURE__ */ icon(HugeClock01Icon, "Clock");
+export const Code = /* @__PURE__ */ icon(HugeCodeIcon, "Code");
+export const Cog = /* @__PURE__ */ icon(HugeCogIcon, "Cog");
+export const Coins = /* @__PURE__ */ icon(HugeCoins01Icon, "Coins");
+export const Compass = /* @__PURE__ */ icon(HugeCompassIcon, "Compass");
+export const Copy = /* @__PURE__ */ icon(HugeCopy01Icon, "Copy");
+export const CornerDownLeft = /* @__PURE__ */ icon(
+  HugeCornerDownLeftIcon,
+  "CornerDownLeft",
+);
+export const CornerDownRight = /* @__PURE__ */ icon(
+  HugeCornerDownRightIcon,
+  "CornerDownRight",
+);
+export const Cpu = /* @__PURE__ */ icon(HugeChipIcon, "Cpu");
+export const Dot = /* @__PURE__ */ icon(HugeCircleIcon, "Dot");
+export const DownloadIcon = /* @__PURE__ */ icon(
+  HugeDownload01Icon,
+  "DownloadIcon",
+);
+export const Eye = /* @__PURE__ */ icon(HugeViewIcon, "Eye");
+export const EyeSlash = /* @__PURE__ */ icon(HugeViewOffSlashIcon, "EyeSlash");
+export const FileIcon = /* @__PURE__ */ icon(HugeFileEmpty02Icon, "FileIcon");
+export const FileText = /* @__PURE__ */ icon(HugeFileTextIcon, "FileText");
+export const FilterIcon = /* @__PURE__ */ icon(HugeFilterIcon, "FilterIcon");
+export const Folder4 = /* @__PURE__ */ icon(HugeFolder01Icon, "Folder4");
+export const Gauge = /* @__PURE__ */ icon(HugeDashboardSpeed02Icon, "Gauge");
+export const Globe = /* @__PURE__ */ icon(HugeGlobe02Icon, "Globe");
+export const Handshake = /* @__PURE__ */ icon(HugeHandshakeIcon, "Handshake");
+export const Hash = /* @__PURE__ */ icon(HugeHashtagIcon, "Hash");
+export const Headset = /* @__PURE__ */ icon(HugeHeadsetIcon, "Headset");
+export const Heart = /* @__PURE__ */ icon(HugeFavouriteIcon, "Heart");
+export const History = /* @__PURE__ */ icon(HugeHistoryIcon, "History");
+export const Home = /* @__PURE__ */ icon(HugeHome01Icon, "Home");
+export const ImageIcon = /* @__PURE__ */ icon(HugeImage01Icon, "ImageIcon");
+export const Inbox = /* @__PURE__ */ icon(HugeInboxIcon, "Inbox");
+export const InfoIcon = /* @__PURE__ */ icon(
+  HugeInformationCircleIcon,
+  "InfoIcon",
+);
+export const LayoutLeftIcon = /* @__PURE__ */ icon(
+  SidebarLeftInset,
+  "LayoutLeftIcon",
+);
+export const LayoutRightIcon = /* @__PURE__ */ icon(
+  SidebarRightInset,
+  "LayoutRightIcon",
+);
+export const Lightbulb = /* @__PURE__ */ icon(HugeBulbIcon, "Lightbulb");
+export const Link = /* @__PURE__ */ icon(HugeLink01Icon, "Link");
+export const ListIcon = /* @__PURE__ */ icon(HugeCheckListIcon, "ListIcon");
+export const Loader = /* @__PURE__ */ icon(HugeLoading03Icon, "Loader");
+export const Loader2Icon = /* @__PURE__ */ icon(
+  HugeLoading03Icon,
+  "Loader2Icon",
+);
+export const Lock = /* @__PURE__ */ icon(HugeSquareLock02Icon, "Lock");
+export const Mail = /* @__PURE__ */ icon(HugeMail01Icon, "Mail");
+export const Megaphone = /* @__PURE__ */ icon(HugeMegaphone02Icon, "Megaphone");
+export const Menu = /* @__PURE__ */ icon(HugeMenu01Icon, "Menu");
+export const MessageCircle = /* @__PURE__ */ icon(
+  HugeMessage01Icon,
+  "MessageCircle",
+);
+export const MinusIcon = /* @__PURE__ */ icon(HugeMinusSignIcon, "MinusIcon");
+export const Monitor = /* @__PURE__ */ icon(HugeComputerIcon, "Monitor");
+export const Moon = /* @__PURE__ */ icon(HugeMoon02Icon, "Moon");
+export const MoreHorizontalIcon = /* @__PURE__ */ icon(
   HugeMoreHorizontalIcon,
   "MoreHorizontalIcon",
 );
-export const MoreVerticalIcon = icon(HugeMoreVerticalIcon, "MoreVerticalIcon");
-export const Newspaper = icon(HugeNews01Icon, "Newspaper");
-export const OctagonAlert = icon(HugeOctagonAlertIcon, "OctagonAlert");
-export const OctagonXIcon = icon(HugeCancelCircleIcon, "OctagonXIcon");
-export const Office = icon(HugeBuilding03Icon, "Office");
-export const OpenRectArrowOut = icon(HugeLogout03Icon, "OpenRectArrowOut");
-export const OrbitSparkle = icon(HugeOrbit01Icon, "OrbitSparkle");
-export const Paintbrush = icon(HugePaintBrush04Icon, "Paintbrush");
-export const Palette = icon(HugePaintBoardIcon, "Palette");
-export const Pause = icon(HugePauseIcon, "Pause");
-export const Pencil = icon(HugePencilEdit01Icon, "Pencil");
-export const Pipette = icon(HugeColorPickerIcon, "Pipette");
-export const Play = icon(HugePlayIcon, "Play");
-export const Plug = icon(HugePlug01Icon, "Plug");
-export const Plus = icon(HugePlusSignIcon, "Plus");
-export const Radar = icon(HugeRadar01Icon, "Radar");
-export const RectangleHorizontal = icon(
+export const MoreVerticalIcon = /* @__PURE__ */ icon(
+  HugeMoreVerticalIcon,
+  "MoreVerticalIcon",
+);
+export const Newspaper = /* @__PURE__ */ icon(HugeNews01Icon, "Newspaper");
+export const OctagonAlert = /* @__PURE__ */ icon(
+  HugeOctagonAlertIcon,
+  "OctagonAlert",
+);
+export const OctagonXIcon = /* @__PURE__ */ icon(
+  HugeCancelCircleIcon,
+  "OctagonXIcon",
+);
+export const Office = /* @__PURE__ */ icon(HugeBuilding03Icon, "Office");
+export const OpenRectArrowOut = /* @__PURE__ */ icon(
+  HugeLogout03Icon,
+  "OpenRectArrowOut",
+);
+export const OrbitSparkle = /* @__PURE__ */ icon(
+  HugeOrbit01Icon,
+  "OrbitSparkle",
+);
+export const Paintbrush = /* @__PURE__ */ icon(
+  HugePaintBrush04Icon,
+  "Paintbrush",
+);
+export const Palette = /* @__PURE__ */ icon(HugePaintBoardIcon, "Palette");
+export const Pause = /* @__PURE__ */ icon(HugePauseIcon, "Pause");
+export const Pencil = /* @__PURE__ */ icon(HugePencilEdit01Icon, "Pencil");
+export const Pipette = /* @__PURE__ */ icon(HugeColorPickerIcon, "Pipette");
+export const Play = /* @__PURE__ */ icon(HugePlayIcon, "Play");
+export const Plug = /* @__PURE__ */ icon(HugePlug01Icon, "Plug");
+export const Plus = /* @__PURE__ */ icon(HugePlusSignIcon, "Plus");
+export const Radar = /* @__PURE__ */ icon(HugeRadar01Icon, "Radar");
+export const RectangleHorizontal = /* @__PURE__ */ icon(
   HugeRectangularIcon,
   "RectangleHorizontal",
 );
-export const Redo3 = icon(HugeRedo03Icon, "Redo3");
-export const Rocket = icon(HugeRocket01Icon, "Rocket");
-export const RotateCcw = icon(HugeUndo02Icon, "RotateCcw");
-export const Scale = icon(HugeJusticeScale01Icon, "Scale");
-export const Scaling = icon(HugeSquareArrowExpand01Icon, "Scaling");
-export const ScanText = icon(HugeScanTextIcon, "ScanText");
-export const Search = icon(HugeSearch01Icon, "Search");
-export const SearchIcon = icon(HugeSearch01Icon, "SearchIcon");
-export const Send = icon(HugeSentIcon, "Send");
-export const Server = icon(HugeServerStack01Icon, "Server");
-export const Settings = icon(HugeSettings01Icon, "Settings");
-export const ShareUpRight = icon(HugeLinkSquare02Icon, "ShareUpRight");
-export const Shield = icon(HugeShield01Icon, "Shield");
-export const ShoppingCart = icon(HugeShoppingCart01Icon, "ShoppingCart");
-export const SidebarLeftIcon = icon(HugeSidebarLeftIcon, "SidebarLeftIcon");
-export const SidebarRightIcon = icon(HugeSidebarRightIcon, "SidebarRightIcon");
-export const SkipForward = icon(HugeNextIcon, "SkipForward");
-export const SlidersHorizontal = icon(
+export const Redo3 = /* @__PURE__ */ icon(HugeRedo03Icon, "Redo3");
+export const Rocket = /* @__PURE__ */ icon(HugeRocket01Icon, "Rocket");
+export const RotateCcw = /* @__PURE__ */ icon(HugeUndo02Icon, "RotateCcw");
+export const Scale = /* @__PURE__ */ icon(HugeJusticeScale01Icon, "Scale");
+export const Scaling = /* @__PURE__ */ icon(
+  HugeSquareArrowExpand01Icon,
+  "Scaling",
+);
+export const ScanText = /* @__PURE__ */ icon(HugeScanTextIcon, "ScanText");
+export const Search = /* @__PURE__ */ icon(HugeSearch01Icon, "Search");
+export const SearchIcon = /* @__PURE__ */ icon(HugeSearch01Icon, "SearchIcon");
+export const Send = /* @__PURE__ */ icon(HugeSentIcon, "Send");
+export const Server = /* @__PURE__ */ icon(HugeServerStack01Icon, "Server");
+export const Settings = /* @__PURE__ */ icon(HugeSettings01Icon, "Settings");
+export const ShareUpRight = /* @__PURE__ */ icon(
+  HugeLinkSquare02Icon,
+  "ShareUpRight",
+);
+export const Shield = /* @__PURE__ */ icon(HugeShield01Icon, "Shield");
+export const ShoppingCart = /* @__PURE__ */ icon(
+  HugeShoppingCart01Icon,
+  "ShoppingCart",
+);
+export const SidebarLeftIcon = /* @__PURE__ */ icon(
+  HugeSidebarLeftIcon,
+  "SidebarLeftIcon",
+);
+export const SidebarRightIcon = /* @__PURE__ */ icon(
+  HugeSidebarRightIcon,
+  "SidebarRightIcon",
+);
+export const SkipForward = /* @__PURE__ */ icon(HugeNextIcon, "SkipForward");
+export const SlidersHorizontal = /* @__PURE__ */ icon(
   HugeSlidersHorizontalIcon,
   "SlidersHorizontal",
 );
-export const SplitViewIcon = icon(HugeLayoutTwoColumnIcon, "SplitViewIcon");
-export const SquareLibrary = icon(HugeLibraryIcon, "SquareLibrary");
-export const Star = icon(HugeStarIcon, "Star");
-export const Sun = icon(HugeSun03Icon, "Sun");
-export const Tags = icon(HugeTag01Icon, "Tags");
-export const Terminal = icon(HugeTerminalIcon, "Terminal");
-export const TextAlignStart = icon(HugeTextAlignLeftIcon, "TextAlignStart");
-export const ThumbsDown = icon(HugeThumbsDownIcon, "ThumbsDown");
-export const ThumbsUp = icon(HugeThumbsUpIcon, "ThumbsUp");
-export const TrendingUp = icon(HugeTrendingUpIcon, "TrendingUp");
-export const TriangleAlertIcon = icon(HugeAlert02Icon, "TriangleAlertIcon");
-export const User = icon(HugeUserIcon, "User");
-export const Users = icon(HugeUserMultipleIcon, "Users");
-export const WrenchScrewdriver = icon(HugeWrench01Icon, "WrenchScrewdriver");
-export const X = icon(HugeCancel01Icon, "X");
-export const XIcon = icon(HugeCancel01Icon, "XIcon");
+export const SplitViewIcon = /* @__PURE__ */ icon(
+  HugeLayoutTwoColumnIcon,
+  "SplitViewIcon",
+);
+export const SquareLibrary = /* @__PURE__ */ icon(
+  HugeLibraryIcon,
+  "SquareLibrary",
+);
+export const Star = /* @__PURE__ */ icon(HugeStarIcon, "Star");
+export const Sun = /* @__PURE__ */ icon(HugeSun03Icon, "Sun");
+export const Tags = /* @__PURE__ */ icon(HugeTag01Icon, "Tags");
+export const Terminal = /* @__PURE__ */ icon(HugeTerminalIcon, "Terminal");
+export const TextAlignStart = /* @__PURE__ */ icon(
+  HugeTextAlignLeftIcon,
+  "TextAlignStart",
+);
+export const ThumbsDown = /* @__PURE__ */ icon(
+  HugeThumbsDownIcon,
+  "ThumbsDown",
+);
+export const ThumbsUp = /* @__PURE__ */ icon(HugeThumbsUpIcon, "ThumbsUp");
+export const TrendingUp = /* @__PURE__ */ icon(
+  HugeTrendingUpIcon,
+  "TrendingUp",
+);
+export const TriangleAlertIcon = /* @__PURE__ */ icon(
+  HugeAlert02Icon,
+  "TriangleAlertIcon",
+);
+export const User = /* @__PURE__ */ icon(HugeUserIcon, "User");
+export const Users = /* @__PURE__ */ icon(HugeUserMultipleIcon, "Users");
+export const WrenchScrewdriver = /* @__PURE__ */ icon(
+  HugeWrench01Icon,
+  "WrenchScrewdriver",
+);
+export const X = /* @__PURE__ */ icon(HugeCancel01Icon, "X");
+export const XIcon = /* @__PURE__ */ icon(HugeCancel01Icon, "XIcon");
