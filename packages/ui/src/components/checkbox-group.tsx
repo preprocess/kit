@@ -13,6 +13,7 @@ import { motion, AnimatePresence } from "motion/react";
 import { Checkbox as CheckboxPrimitive } from "@base-ui/react/checkbox";
 import { cn } from "#utils";
 import { spring } from "#lib/springs";
+import { checkPath } from "#lib/icons";
 import { omit } from "#lib/omit";
 import { fontWeights } from "#lib/font-weight";
 import { useFluidHover, useRegisterFluidHoverItem } from "#hooks/use-fluid-hover";
@@ -356,7 +357,7 @@ const CheckboxItem = forwardRef<HTMLDivElement, CheckboxItemProps>(
                       strokeWidth={2}
                       strokeLinecap="round"
                       strokeLinejoin="round"
-                      className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-foreground"
+                      className="icon-stroke absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-foreground"
                       initial={{ opacity: 1 }}
                       animate={{ opacity: 1 }}
                       exit={{ opacity: 1 }}
@@ -365,7 +366,7 @@ const CheckboxItem = forwardRef<HTMLDivElement, CheckboxItemProps>(
                           0.08s easeOut on check, back to 0 over 0.04s
                           easeIn on uncheck. */}
                       <motion.path
-                        d="M6 12L10 16L18 8"
+                        d={checkPath}
                         initial={{ pathLength: 0 }}
                         animate={{
                           pathLength: 1,

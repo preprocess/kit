@@ -83,7 +83,9 @@ function fillFor(status: BannerStatus, contrast: BannerContrast) {
 // The 4 colored statuses get filled shapes with the mark cut out in the page
 // color: a solid shape carries the status color at 16–20px far better than a
 // 1.5px outline. Drawn here rather than taken from the icon set so they stay
-// filled whatever icon library the app uses. The neutral default carries no
+// filled whatever icon library the app uses; the shapes and marks follow
+// Hugeicons' Alert02, AlertCircle, InformationCircle and CheckmarkCircle02
+// geometry. The neutral default carries no
 // status, so it takes the icon set's regular outline info icon instead.
 
 type ColoredStatus = Exclude<BannerStatus, "default">;
@@ -100,7 +102,7 @@ function StatusGlyph({ status, size }: { status: ColoredStatus; size: number }) 
     >
       {status === "warning" ? (
         <path
-          d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"
+          d="M13.9248 21H10.0752C5.44476 21 3.12955 21 2.27636 19.4939C1.42317 17.9879 2.60736 15.9914 4.97574 11.9985L6.90057 8.75333C9.17559 4.91778 10.3131 3 12 3C13.6869 3 14.8244 4.91777 17.0994 8.75332L19.0243 11.9985C21.3926 15.9914 22.5768 17.9879 21.7236 19.4939C20.8704 21 18.5552 21 13.9248 21Z"
           fill="currentColor"
           stroke="currentColor"
           strokeWidth={1.5}
@@ -116,13 +118,13 @@ function StatusGlyph({ status, size }: { status: ColoredStatus; size: number }) 
         strokeLinejoin="round"
       >
         {status === "success" ? (
-          <path d="m8.5 12.25 2.5 2.5 4.5-5" />
+          <path d="M8 12.5L10.5 15L16 9" />
         ) : status === "warning" ? (
-          <path d="M12 9.5v3.5M12 17h.01" />
+          <path d="M12 9V13M12 16.75h.01" />
         ) : status === "error" ? (
-          <path d="M12 7.5v5M12 16.5h.01" />
+          <path d="M12 8V12M12 15.75h.01" />
         ) : (
-          <path d="M12 16.5v-5M12 7.5h.01" />
+          <path d="M12 16V12M12 8.25h.01" />
         )}
       </g>
     </svg>

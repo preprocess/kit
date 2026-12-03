@@ -8,6 +8,7 @@ import { fontWeights } from "#lib/font-weight";
 import { useShape } from "#lib/shape-context";
 import { useSize, type SizeVariant } from "#lib/size-context";
 import { spring } from "#lib/springs";
+import { checkPath } from "#lib/icons";
 import { Tooltip } from "#components/tooltip";
 
 // ---------------------------------------------------------------------------
@@ -159,6 +160,7 @@ const InputCopy = forwardRef<HTMLDivElement, InputCopyProps>(
             className="flex items-center justify-center text-destructive [&_svg]:stroke-[1.5] [&_svg]:transition-[stroke-width] [&_svg]:duration-80 group-hover:[&_svg]:stroke-[2]"
           >
             <svg
+              className="icon-stroke"
               width={14}
               height={14}
               viewBox="2 4 20 16"
@@ -187,6 +189,7 @@ const InputCopy = forwardRef<HTMLDivElement, InputCopyProps>(
             className="flex items-center justify-center [&_svg]:stroke-[1.5] [&_svg]:transition-[stroke-width] [&_svg]:duration-80 group-hover:[&_svg]:stroke-[2]"
           >
             <svg
+              className="icon-stroke"
               width={14}
               height={14}
               viewBox="2 4 20 16"
@@ -196,7 +199,7 @@ const InputCopy = forwardRef<HTMLDivElement, InputCopyProps>(
               strokeLinejoin="round"
             >
               <motion.path
-                d="M6 12L10 16L18 8"
+                d={checkPath}
                 initial={{ pathLength: 0 }}
                 animate={{
                   pathLength: 1,
@@ -292,7 +295,7 @@ const InputCopy = forwardRef<HTMLDivElement, InputCopyProps>(
                   strokeLinejoin="round"
                 >
                   <motion.path
-                    d="M6 12L10 16L18 8"
+                    d={checkPath}
                     initial={{ pathLength: 0 }}
                     animate={{
                       pathLength: 1,

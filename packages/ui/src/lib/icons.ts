@@ -189,6 +189,12 @@ function panelInset(handle: string): IconSvgElement {
 const SidebarLeftInset = panelInset("M6.5 9V15");
 const SidebarRightInset = panelInset("M17.5 9V15");
 
+/**
+ * Path data for a glyph a component animates itself (a check that draws in
+ * with pathLength), taken from the same Hugeicons module as `Check`.
+ */
+export const checkPath = String(HugeTick02Icon[0]?.[1].d);
+
 function icon(glyph: IconSvgElement, name: string) {
   function Icon({ className, strokeWidth: _strokeWidth, ...props }: IconProps) {
     return createElement(HugeiconsIcon, {

@@ -17,7 +17,7 @@ import {
 import { motion, AnimatePresence } from "motion/react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { Select as SelectPrimitive } from "@base-ui/react/select";
-import type { IconComponent } from "#lib/icon-context";
+import { useIcons, type IconComponent } from "#lib/icon-context";
 import { cn } from "#utils";
 import { spring, exitFallbackMs } from "#lib/springs";
 import { useFluidHover, useRegisterFluidHoverItem } from "#hooks/use-fluid-hover";
@@ -278,6 +278,7 @@ const SelectTrigger = forwardRef<HTMLButtonElement, SelectTriggerProps>(
     const shape = useShape();
     const sizeClasses = useSize(size);
     const compact = sizeClasses.variant === "compact";
+    const ChevronDown = useIcons()["chevron-down"];
 
     return (
       <div className="flex flex-col gap-1">
@@ -315,19 +316,10 @@ const SelectTrigger = forwardRef<HTMLButtonElement, SelectTriggerProps>(
             />
           </span>
 
-          <svg
-            width={sizeClasses.icon}
-            height={sizeClasses.icon}
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth={2}
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            className="icon-stroke shrink-0 text-muted-foreground transition-colors duration-80 group-hover:text-foreground"
-          >
-            <path d="M6 9l6 6 6-6" />
-          </svg>
+          <ChevronDown
+            size={sizeClasses.icon}
+            className="shrink-0 text-muted-foreground transition-colors duration-80 group-hover:text-foreground"
+          />
         </SelectPrimitive.Trigger>
         {error && (
           <span className="text-[length:var(--fs-caption,12px)] leading-[var(--lh-caption,16px)] text-destructive pl-3">{error}</span>

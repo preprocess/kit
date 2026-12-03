@@ -446,6 +446,7 @@ function FieldControls({
 }) {
   const icons = useIcons();
   const XIcon = icons.x;
+  const ChevronDown = icons["chevron-down"];
   const pill = useShape().variant === "pill";
   return (
     <>
@@ -467,19 +468,7 @@ function FieldControls({
         tabIndex={-1}
         className={cn(fieldButtonClass, compact ? "size-5" : "size-6")}
       >
-        <svg
-          width={iconSize}
-          height={iconSize}
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth={2}
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          className="icon-stroke transition-colors duration-80"
-        >
-          <path d="M6 9l6 6 6-6" />
-        </svg>
+        <ChevronDown size={iconSize} className="transition-colors duration-80" />
       </ComboboxPrimitive.Trigger>
     </>
   );
