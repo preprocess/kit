@@ -82,6 +82,7 @@
     },
     "localPatches": {
       "src/lib/icon-context.tsx": "Default icon set imports #lib/icons (Hugeicons Stroke Rounded with shared size and stroke) instead of lucide-react directly; adds panel-left-collapsed and panel-right-collapsed slots (frame with an inset handle).",
+      "src/components/tabs.tsx": "variant=\"contained\" adds the connected track for in-page tabs (PRE-236): a 2px-padded surface-2 pill with a surface-4 selected tab, 32px/24px tabs in a 36px/28px track, subtitle-role text, a 1.15px icon stroke, a 2px focus ring with a 2px gap, and an x-scrolling viewport with scroll-fade-x. stretch (true or \"mobile\") shares the width between the tabs. TabsItem takes disabled. variant=\"plain\" is upstream's Tabs unchanged.",
       "src/components/sidebar-core.tsx": "SidebarTrigger shows the panel icon while open and the collapsed (inset handle) icon while collapsed, instead of one icon in both states.",
       "src/components/card.tsx": "next/link replaced by a plain anchor so the package stays router-agnostic.",
       "src/components/file-thumbnail.tsx": "PDF.js worker is bundled through a Vite ?url import instead of loaded from jsDelivr at runtime.",

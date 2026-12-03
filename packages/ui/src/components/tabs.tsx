@@ -22,13 +22,37 @@ import { useShape } from "#lib/shape-context";
 import { SizeProvider, useSize, type SizeVariant } from "#lib/size-context";
 import { useFluidHover } from "#hooks/use-fluid-hover";
 
+type TabsVariant = "plain" | "contained";
+
+/** `true` stretches the track to full width at every size, `"mobile"` only
+ *  below 640px. Meant for 2 to 4 tabs. */
+type TabsStretch = boolean | "mobile";
+
 interface TabsContextValue {
   registerTab: (index: number, element: HTMLElement | null) => void;
   hoveredIndex: number | null;
   selectedIndex: number;
   idPrefix: string | undefined;
   activeLabel: boolean;
+  variant: TabsVariant;
+  stretch: TabsStretch;
 }
+
+// The connected track: a 2px-padded surface-2 pill with tabs 4px shorter than
+// the ladder's control height (32px in a 36px track, 24px in a 28px one).
+const containedSize = {
+  default: { tab: "h-8", px: "px-3.5", iconPx: "px-2", gap: "gap-1.5", labelGap: 6 },
+  compact: { tab: "h-6", px: "px-2.5", iconPx: "px-[5px]", gap: "gap-1", labelGap: 4 },
+} as const;
+
+// Icons draw a 1.15px stroke at any size; Hugeicons paths sit in a 24 viewBox.
+const containedStroke = (size: number) => (1.15 * 24) / size;
+
+const stretchTrack = { mobile: "max-sm:w-full", always: "w-full" } as const;
+const stretchTab = {
+  mobile: "max-sm:flex-1 max-sm:basis-0 max-sm:justify-center",
+  always: "flex-1 basis-0 justify-center",
+} as const;
 
 const TabsContext = createContext<TabsContextValue | null>(null);
 
@@ -49,10 +73,30 @@ interface TabsProps extends Omit<HTMLAttributes<HTMLDivElement>, "onSelect"> {
    *  28px — see /docs/sizes). Omitted, they follow the surrounding
    *  SizeProvider. */
   size?: SizeVariant;
+  /** "plain" (default): the free-floating pill indicator, for navigation
+   *  bars. "contained": the connected track, for tabs inside page content. */
+  variant?: TabsVariant;
+  /** Contained only: the track fills its container and the tabs share it
+   *  equally. */
+  stretch?: TabsStretch;
 }
 
 const Tabs = forwardRef<HTMLDivElement, TabsProps>(
-  ({ children, selectedIndex, onSelect, idPrefix, activeLabel = false, size, className, ...props }, ref) => {
+  (
+    {
+      children,
+      selectedIndex,
+      onSelect,
+      idPrefix,
+      activeLabel = false,
+      size,
+      variant = "plain",
+      stretch = false,
+      className,
+      ...props
+    },
+    ref
+  ) => {
     const containerRef = useRef<HTMLDivElement>(null);
     // Whether the pointer is over the list, for blur, which reads it at
     // the moment it runs.
@@ -66,7 +110,12 @@ const Tabs = forwardRef<HTMLDivElement, TabsProps>(
       handlers,
       registerItem,
       measureItems: measureTabs,
-    } = useFluidHover(containerRef, { axis: "x" });
+    } = useFluidHover(containerRef, {
+      axis: "x",
+      isItemDisabled: (element) => element.hasAttribute("data-disabled"),
+    });
+    const contained = variant === "contained";
+    const stretchKey = stretch === "mobile" ? "mobile" : stretch ? "always" : null;
 
     // Each tab button is watched for resize (a label expanding or
     // collapsing in activeLabel mode) by one observer that lives as long as
@@ -146,7 +195,15 @@ const Tabs = forwardRef<HTMLDivElement, TabsProps>(
 
     const root = (
       <TabsContext.Provider
-        value={{ registerTab, hoveredIndex, selectedIndex, idPrefix, activeLabel }}
+        value={{
+          registerTab,
+          hoveredIndex,
+          selectedIndex,
+          idPrefix,
+          activeLabel,
+          variant,
+          stretch: contained ? stretch : false,
+        }}
       >
         {/* Root is merged into List via `render` so a single <div> is emitted,
             matching the previous DOM structure. Base UI owns role="tablist",
@@ -186,22 +243,36 @@ const Tabs = forwardRef<HTMLDivElement, TabsProps>(
                 if (isMouseInside.current) return;
                 setHoveredIndex(null);
               }}
-              className={cn(
-                // -mx-1 px-1 / -my-1 py-1 give the 2px-outset focus ring room
-                // to draw without being clipped by overflow-x-auto. The
-                // max-width allows for the negative margins: fit-content
-                // parents size against the margin box (8px narrower than the
-                // border box), so a plain max-w-full would clamp the list 8px
-                // too small and clip the first/last tab's ring.
-                "relative flex items-center gap-0.5 select-none overflow-x-auto max-w-[calc(100%_+_8px)] scrollbar-hide -mx-1 px-1 -my-1 py-1",
-                className
-              )}
+              className={
+                contained
+                  ? cn(
+                      // The track. Its hairline is an inset shadow so it adds
+                      // nothing to the 2px padding.
+                      "relative flex w-max items-center select-none rounded-full bg-surface-2 p-0.5 shadow-[inset_0_0_0_1px_color-mix(in_oklab,var(--foreground)_10%,transparent)]",
+                      stretchKey && stretchTrack[stretchKey]
+                    )
+                  : cn(
+                      // -mx-1 px-1 / -my-1 py-1 give the 2px-outset focus ring room
+                      // to draw without being clipped by overflow-x-auto. The
+                      // max-width allows for the negative margins: fit-content
+                      // parents size against the margin box (8px narrower than the
+                      // border box), so a plain max-w-full would clamp the list 8px
+                      // too small and clip the first/last tab's ring.
+                      "relative flex items-center gap-0.5 select-none overflow-x-auto max-w-[calc(100%_+_8px)] scrollbar-hide -mx-1 px-1 -my-1 py-1",
+                      className
+                    )
+              }
               {...props}
             >
               {/* Selected pill */}
               {selectedRect && (
                 <motion.div
-                  className={cn("absolute bg-active pointer-events-none", shape.bg)}
+                  className={cn(
+                    "absolute pointer-events-none",
+                    contained
+                      ? "rounded-full bg-surface-4 shadow-[0_1px_2px_rgba(0,0,0,0.10)]"
+                      : cn("bg-active", shape.bg)
+                  )}
                   initial={false}
                   animate={{
                     left: selectedRect.left,
@@ -222,7 +293,12 @@ const Tabs = forwardRef<HTMLDivElement, TabsProps>(
                 {hoverRect && !isHoveringSelected && (
                   <motion.div
                     key={hoverRun}
-                    className={cn("absolute bg-active pointer-events-none", shape.bg)}
+                    className={cn(
+                      "absolute pointer-events-none",
+                      contained
+                        ? "rounded-full bg-[light-dark(color-mix(in_oklab,var(--foreground)_6%,transparent),color-mix(in_oklab,var(--foreground)_8%,transparent))]"
+                        : cn("bg-active", shape.bg)
+                    )}
                     initial={{
                       left: hoverRect.left,
                       width: hoverRect.width,
@@ -235,7 +311,7 @@ const Tabs = forwardRef<HTMLDivElement, TabsProps>(
                       width: hoverRect.width,
                       top: hoverRect.top,
                       height: hoverRect.height,
-                      opacity: 0.4,
+                      opacity: contained ? 1 : 0.4,
                     }}
                     exit={{ opacity: 0, transition: spring.fast.exit }}
                     transition={{
@@ -250,14 +326,28 @@ const Tabs = forwardRef<HTMLDivElement, TabsProps>(
               <AnimatePresence>
                 {focusRect && (
                   <motion.div
-                    className={cn("absolute pointer-events-none z-20 border border-[color:var(--focus-ring,#6B97FF)]", shape.focusRing)}
+                    className={cn(
+                      "absolute pointer-events-none z-20",
+                      contained
+                        ? "rounded-full shadow-[0_0_0_2px_var(--surface-1),0_0_0_4px_var(--focus-ring,#6B97FF)]"
+                        : cn("border border-[color:var(--focus-ring,#6B97FF)]", shape.focusRing)
+                    )}
                     initial={false}
-                    animate={{
-                      left: focusRect.left - 2,
-                      top: focusRect.top - 2,
-                      width: focusRect.width + 4,
-                      height: focusRect.height + 4,
-                    }}
+                    animate={
+                      contained
+                        ? {
+                            left: focusRect.left,
+                            top: focusRect.top,
+                            width: focusRect.width,
+                            height: focusRect.height,
+                          }
+                        : {
+                            left: focusRect.left - 2,
+                            top: focusRect.top - 2,
+                            width: focusRect.width + 4,
+                            height: focusRect.height + 4,
+                          }
+                    }
                     exit={{ opacity: 0, transition: spring.fast.exit }}
                     transition={{
                       ...spring.fast,
@@ -274,8 +364,27 @@ const Tabs = forwardRef<HTMLDivElement, TabsProps>(
       </TabsContext.Provider>
     );
 
+    // The contained track scrolls on x inside a viewport that fades the edge
+    // with more to scroll and never wraps. p-1 / -m-1 leave room for the
+    // focus ring, which sits 2px outside the track; the max-width allows for
+    // the negative margins, as on the plain list.
+    const body = contained ? (
+      <div
+        className={cn(
+          "max-w-[calc(100%_+_8px)] overflow-x-auto scrollbar-hide scroll-fade-x -m-1 p-1",
+          stretchKey === "always" && "w-[calc(100%_+_8px)]",
+          stretchKey === "mobile" && "max-sm:w-[calc(100%_+_8px)]",
+          className
+        )}
+      >
+        {root}
+      </div>
+    ) : (
+      root
+    );
+
     // A size prop pins every tab to one ladder step.
-    return size ? <SizeProvider size={size}>{root}</SizeProvider> : root;
+    return size ? <SizeProvider size={size}>{body}</SizeProvider> : body;
   }
 );
 
@@ -285,10 +394,11 @@ interface TabsItemProps extends HTMLAttributes<HTMLButtonElement> {
   icon?: IconComponent;
   label: string;
   index: number;
+  disabled?: boolean;
 }
 
 const TabsItem = forwardRef<HTMLButtonElement, TabsItemProps>(
-  ({ icon: Icon, label, index, className, ...props }, ref) => {
+  ({ icon: Icon, label, index, disabled, className, ...props }, ref) => {
     const internalRef = useRef<HTMLButtonElement | null>(null);
     // The collapsing label animates to a MEASURED layout width, not "auto":
     // framer resolves an "auto" target from the element's *visual*
@@ -309,8 +419,10 @@ const TabsItem = forwardRef<HTMLButtonElement, TabsItemProps>(
     }, []);
     const shape = useShape();
     const sizeClasses = useSize();
-    const { registerTab, hoveredIndex, selectedIndex, idPrefix, activeLabel } =
+    const { registerTab, hoveredIndex, selectedIndex, idPrefix, activeLabel, variant, stretch } =
       useTabs();
+    const contained = variant === "contained";
+    const track = containedSize[sizeClasses.variant];
 
     useEffect(() => {
       registerTab(index, internalRef.current);
@@ -318,7 +430,9 @@ const TabsItem = forwardRef<HTMLButtonElement, TabsItemProps>(
     }, [index, registerTab]);
 
     const isSelected = selectedIndex === index;
-    const isActive = hoveredIndex === index || isSelected;
+    // Contained tabs keep muted text on hover; only the selected one is
+    // foreground.
+    const isActive = isSelected || (!contained && hoveredIndex === index);
     const collapseLabel = activeLabel && !!Icon;
     const showLabel = !collapseLabel || isSelected;
 
@@ -327,7 +441,10 @@ const TabsItem = forwardRef<HTMLButtonElement, TabsItemProps>(
       // sizer and the visible label keep identical boxes.
       <span
         ref={measureLabel}
-        className={cn("inline-grid whitespace-nowrap", sizeClasses.text)}
+        className={cn(
+          "inline-grid whitespace-nowrap",
+          contained ? sizeClasses.type.subtitle : sizeClasses.text
+        )}
       >
         <span
           className="col-start-1 row-start-1 invisible [text-box:trim-both_cap_alphabetic]"
@@ -365,6 +482,7 @@ const TabsItem = forwardRef<HTMLButtonElement, TabsItemProps>(
           else if (ref) (ref as React.MutableRefObject<HTMLButtonElement | null>).current = button;
         }}
         value={index}
+        disabled={disabled}
         data-fluid-hover-index={index}
         id={idPrefix ? `${idPrefix}-tab-${index}` : undefined}
         aria-controls={idPrefix ? `${idPrefix}-panel-${index}` : undefined}
@@ -373,11 +491,22 @@ const TabsItem = forwardRef<HTMLButtonElement, TabsItemProps>(
           // Fixed heights (was py-2 around a 19.5px line box ≈ 35.5px) so the
           // text-box trim on the label doesn't shrink the tab. Standalone
           // pills sit directly on the ladder's control height.
-          "relative z-10 flex items-center cursor-pointer bg-transparent border-none outline-none",
-          sizeClasses.control,
-          sizeClasses.px,
-          !collapseLabel && sizeClasses.gap,
-          shape.bg,
+          "relative z-10 flex shrink-0 items-center cursor-pointer bg-transparent border-none outline-none data-[disabled]:cursor-not-allowed data-[disabled]:opacity-45",
+          contained
+            ? cn(
+                "rounded-full transition-[padding] duration-80",
+                track.tab,
+                collapseLabel && !showLabel ? track.iconPx : track.px,
+                !collapseLabel && track.gap,
+                stretch === "mobile" && stretchTab.mobile,
+                stretch === true && stretchTab.always
+              )
+            : cn(
+                sizeClasses.control,
+                sizeClasses.px,
+                !collapseLabel && sizeClasses.gap,
+                shape.bg
+              ),
           className
         )}
         {...props}
@@ -385,7 +514,9 @@ const TabsItem = forwardRef<HTMLButtonElement, TabsItemProps>(
         {Icon && (
           <Icon
             size={sizeClasses.icon}
-            strokeWidth={isActive ? 2 : 1.5}
+            strokeWidth={
+              contained ? containedStroke(sizeClasses.icon) : isActive ? 2 : 1.5
+            }
             className={cn(
               "shrink-0 transition-[color,stroke-width] duration-80",
               isActive ? "text-foreground" : "text-muted-foreground"
@@ -413,7 +544,11 @@ const TabsItem = forwardRef<HTMLButtonElement, TabsItemProps>(
                   opacity: 1,
                   // 8px matches the ladder's icon-to-label gap (gap-2); the
                   // compact 6px is its own value, 2px wider than gap-1.
-                  marginLeft: sizeClasses.variant === "compact" ? 6 : 8,
+                  marginLeft: contained
+                    ? track.labelGap
+                    : sizeClasses.variant === "compact"
+                      ? 6
+                      : 8,
                 }}
                 exit={{ width: 0, opacity: 0, marginLeft: 0 }}
                 transition={{
@@ -469,4 +604,5 @@ const TabsPanel = forwardRef<HTMLDivElement, TabsPanelProps>(
 TabsPanel.displayName = "TabsPanel";
 
 export { Tabs, TabsItem, TabsPanel };
+export type { TabsVariant, TabsStretch };
 export default Tabs;
